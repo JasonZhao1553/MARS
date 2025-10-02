@@ -1,0 +1,21 @@
+# Google Cloud Build configuration for automated deployment
+steps:
+  # Deploy the Cloud Function
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'functions'
+      - 'deploy'
+      - 'agent2-experiment-designer'
+      - '--runtime=python311'
+      - '--trigger-http'
+      - '--allow-unauthenticated'
+      - '--entry-point=main'
+      - '--memory=512MB'
+      - '--timeout=300s'
+      - '--region=us-central1'
+      - '--source=.'
+
+# Build configuration
+options:
+  logging: CLOUD_LOGGING_ONLY

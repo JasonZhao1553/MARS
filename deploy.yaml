@@ -1,0 +1,16 @@
+# Google Cloud Functions deployment configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agent2-config
+data:
+  # Cloud Function configuration
+  function_name: "agent2-experiment-designer"
+  runtime: "python311"
+  entry_point: "main"
+  memory: "512MB"
+  timeout: "300s"
+  
+  # Environment variables
+  GOOGLE_CLOUD_PROJECT: "your-project-id"
+  FUNCTION_REGION: "us-central1"
